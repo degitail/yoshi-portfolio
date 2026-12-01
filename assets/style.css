@@ -384,3 +384,61 @@ a.door-card:hover, .door-card:hover { border-color: var(--accent); transform: tr
 .short-list .ep-platform { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-4); white-space: nowrap; }
 .short-list a:hover .ep-platform { color: var(--black); }
 @media (max-width: 760px) { .short-list a { grid-template-columns: 64px 1fr; } .short-list .ep-platform { display: none; } }
+
+/* ===== SHORTS PAGE: yellow x black, diagonal stripes sliding on scroll ===== */
+.shorts-page { --accent: #FFD400; --yellow: #FFD400; background: #050505; }
+.shorts-page .cat-dock, .shorts-page .hedgehog, .shorts-page .intro { display: none !important; }
+.shorts-stripes {
+  position: fixed; inset: -12% -25%; z-index: 0; pointer-events: none;
+  background: repeating-linear-gradient(135deg, rgba(255,212,0,.13) 0 16px, transparent 16px 96px);
+  transform: translateX(calc(var(--sy, 0px) * -0.55));
+  will-change: transform;
+}
+.shorts-page > header { z-index: 100; }
+.shorts-page > section, .shorts-page > footer, .shorts-page > .stripe-band { position: relative; z-index: 1; }
+.stripe-band {
+  height: 54px;
+  background: repeating-linear-gradient(-45deg, #FFD400 0 26px, #050505 26px 52px);
+  background-position: calc(var(--sy, 0px) * 1.4) 0;
+  border-top: 3px solid #FFD400; border-bottom: 3px solid #FFD400;
+}
+.shorts-page header { background: rgba(5,5,5,.94); border-bottom: 3px solid #FFD400; }
+.shorts-page .logo { color: #FFD400; }
+.shorts-page nav a.nav-link.active { color: #FFD400; }
+.shorts-page nav .nav-cta { border-color: #FFD400; color: #FFD400; }
+.shorts-page nav .nav-cta:hover { background: #FFD400; border-color: #FFD400; color: #050505; }
+.shorts-page .page-head { background: #FFD400; color: #050505; border-bottom: none; }
+.shorts-page .page-head .eyebrow { color: #050505; letter-spacing: .3em; font-weight: 700; }
+.shorts-page .page-head h1 { color: #050505; font-weight: 700; }
+.shorts-page .page-head h1 b { background: #050505; color: #FFD400; padding: 0 .16em; }
+.shorts-page .page-head p { color: #1c1c1c; font-weight: 600; }
+.shorts-page .section-title { font-weight: 700; color: #f5f5f5; }
+.shorts-page .door-card { background: #0b0b0b; border: 2px solid #FFD400; transition: background .18s ease, transform .18s ease, border-color .18s ease; }
+.shorts-page .door-card .tag-line { color: #FFD400; }
+.shorts-page .door-card:hover { background: #FFD400; transform: translate(-4px,-4px); box-shadow: 6px 6px 0 #FFD400; border-color: #050505; }
+.shorts-page .door-card:hover h3, .shorts-page .door-card:hover .door-link { color: #050505; }
+.shorts-page .door-card:hover p { color: #1c1c1c; }
+.shorts-page .door-card:hover .tag-line { color: #050505; }
+.shorts-page .short-list { border-top: 2px solid #FFD400; }
+.shorts-page .short-list li { border-bottom: 1px solid #2c2c2c; }
+.shorts-page .short-list .ep { color: #FFD400; font-weight: 700; }
+.shorts-page .short-list a { transition: background .15s ease, transform .15s ease; }
+.shorts-page .short-list a:hover { background: #FFD400; transform: translateX(12px); }
+.shorts-page .short-list a:hover .ep, .shorts-page .short-list a:hover .ep-title { color: #050505; }
+.shorts-page .short-list a:hover .ep-platform { color: #050505; }
+.shorts-page .btn-dark { background: #FFD400; border-color: #FFD400; color: #050505; font-weight: 700; }
+.shorts-page .btn-dark:hover { background: #050505; border-color: #050505; color: #FFD400; }
+.shorts-page .more { background: #FFD400; border-top: none; border-bottom: none; }
+.shorts-page .more h3 { color: #050505; font-weight: 700; }
+.shorts-page .more h3 b { background: #050505; color: #FFD400; padding: 0 .16em; }
+.shorts-page .more p { color: #1c1c1c; font-weight: 600; }
+.shorts-page .more .btn-dark { background: #050505; border-color: #050505; color: #FFD400; }
+.shorts-page .more .btn-dark:hover { background: #1c1c1c; color: #FFD400; }
+.shorts-page footer { background: #050505; border-top: 3px solid #FFD400; }
+.shorts-page .footer-logo { color: #FFD400; }
+.shorts-page .inline-link { color: #FFD400; }
+@media (prefers-reduced-motion: reduce) {
+  .shorts-stripes { transform: none; }
+  .stripe-band { background-position: 0 0; }
+  .shorts-page .short-list a:hover, .shorts-page .door-card:hover { transform: none; }
+}
