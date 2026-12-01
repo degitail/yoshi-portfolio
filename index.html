@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ケイのポートフォリオ</title>
+  <title>ケイ | Portfolio — AIエンジニア / 個人開発者</title>
   <meta name="description" content="ケイの個人ポートフォリオ。AI/機械学習を活用した幅広い領域のツール・プロダクトを紹介します。">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="kei Portfolio">
-  <meta property="og:title" content="yoshi | Portfolio — 個人開発の作品集">
+  <meta property="og:site_name" content="ケイ Portfolio">
+  <meta property="og:title" content="ケイ | Portfolio — 個人開発の作品集">
   <meta property="og:description" content="AI/機械学習を活用した幅広い領域のツール・プロダクトを紹介します。">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary">
@@ -19,10 +19,10 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "kei",
-    "jobTitle": "Individual Developer",
+    "name": "ケイ",
+    "jobTitle": "AI Engineer / Individual Developer",
     "description": "AI・画像処理・地理空間分析・ブラウザ拡張機能など、幅広い領域でツールを開発する個人開発者。",
-    "knowsAbout": ["Python", "JavaScript", "LLM", "RAG", "Computer Vision", "Geospatial Analysis"]
+    "knowsAbout": ["Python", "JavaScript", "LLM", "RAG", "Computer Vision", "Geospatial Analysis", "Video Generation", "Content Automation"]
   }
   </script>
 </head>
@@ -31,13 +31,14 @@
 <!-- HEADER -->
 <header>
   <div class="header-inner">
-    <a href="index.html" class="logo">degitail</a>
+    <a href="index.html" class="logo">ケイ</a>
     <button class="nav-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
       <span></span><span></span>
     </button>
     <nav id="site-nav">
       <a href="index.html" class="nav-link active">Top</a>
       <a href="works.html" class="nav-link">Works</a>
+      <a href="video.html" class="nav-link">Video</a>
       <a href="about.html" class="nav-link">About</a>
       <a href="about.html#contact" class="nav-cta">Contact</a>
     </nav>
@@ -46,12 +47,64 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="eyebrow">ケイ — Individual Developer</div>
+  <div class="eyebrow">ケイ — AI Engineer × Individual Developer</div>
   <h1>アイデアを<b>即実装</b></h1>
-  <p>AI・画像処理・地理空間分析・ブラウザ拡張機能など、幅広い領域でツールを開発しています。ここでは手がけた作品の一部を紹介します。</p>
+  <p>AI・画像処理・地理空間分析・ブラウザ拡張機能、そして動画生成まで。企画から実装・配布・運用までを一人で手がける個人開発者です。屋号 degitail として活動しています。</p>
   <div class="hero-actions">
     <span class="crumble"><a href="works.html" class="btn btn-dark">作品を見る</a></span>
+    <span class="crumble"><a href="video.html" class="btn btn-outline">動画生成スキル</a></span>
     <span class="crumble"><a href="about.html" class="btn btn-outline">About</a></span>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><span class="stat-num serif">9</span><span class="stat-label">Products / プロダクト</span></div>
+    <div class="stat"><span class="stat-num serif">6+</span><span class="stat-label">Domains / 技術領域</span></div>
+    <div class="stat"><span class="stat-num serif">30+</span><span class="stat-label">Short Films / 短編動画の継続制作</span></div>
+    <div class="stat"><span class="stat-num serif">1</span><span class="stat-label">Person / 企画〜運用まで一人</span></div>
+  </div>
+</section>
+
+<!-- EXPLORE: 3つの入口 -->
+<section class="doors-section">
+  <div class="doors-inner">
+    <div class="page-head" style="padding:0 0 40px; border-bottom:none;">
+      <div class="eyebrow">Explore</div>
+      <h2 class="section-title">3つの入口</h2>
+    </div>
+    <div class="doors">
+      <a href="works.html" class="door-card reveal">
+        <div class="tag-line">Works — All Products</div>
+        <h3>全作品リスト</h3>
+        <p>AI・画像処理・地理空間分析・自動化・ブラウザ拡張・音声エージェントまで、全9プロダクトの一覧と詳細です。</p>
+        <span class="door-link">Works を見る &rarr;</span>
+      </a>
+      <a href="video.html" class="door-card reveal">
+        <div class="tag-line">Video — Specialized Skill</div>
+        <h3>動画生成スキル</h3>
+        <p>台本から生成・編集・検品までを毎日回せる量産パイプラインに変える、動画生成の専門ページです。</p>
+        <span class="door-link">Video を見る &rarr;</span>
+      </a>
+      <a href="about.html" class="door-card reveal">
+        <div class="tag-line">About — Profile</div>
+        <h3>自己紹介</h3>
+        <p>AIエンジニア×人事という経歴、屋号 degitail について、得意領域とスキルの自己紹介ページです。</p>
+        <span class="door-link">About を見る &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SPOTLIGHT -->
+<section class="spotlight">
+  <div class="spotlight-inner">
+    <div class="spotlight-body reveal">
+      <div class="eyebrow">Spotlight — Video Generation</div>
+      <h2>動画生成は、<b>作って終わり</b>にしない。</h2>
+      <p>プロンプト設計の再現性ノウハウ、台本→静止画→動画化→音声→編集の自動パイプライン、話者・因果・文字・継ぎ目を落とさない検品ゲートまで。続けて量産できる形に落とし込むのが強みです。</p>
+      <a href="video.html" class="btn btn-dark">動画生成の専門ページへ</a>
+    </div>
+    <div class="spotlight-visual reveal">
+      <video src="assets/manga-translate.mp4" muted loop playsinline autoplay preload="metadata" aria-label="漫画吹き出し翻訳ツールのデモ動画"></video>
+    </div>
   </div>
 </section>
 
@@ -141,6 +194,7 @@
       </a>
 
     </div>
+    <div class="grid-more"><a href="works.html" class="btn btn-outline">全9作品を見る</a></div>
   </div>
 </section>
 
@@ -156,16 +210,17 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
-    <a href="index.html" class="footer-logo">yoshi</a>
+    <a href="index.html" class="footer-logo">ケイ</a>
     <nav class="footer-nav">
       <a href="index.html">Top</a>
       <a href="works.html">Works</a>
+      <a href="video.html">Video</a>
       <a href="about.html">About</a>
     </nav>
   </div>
   <div class="footer-bottom">
-    <span>Individual Developer Portfolio</span>
-    <span>&copy; 2026 yoshi. All rights reserved.</span>
+    <span>ケイ — Individual Developer Portfolio / 屋号: degitail</span>
+    <span>&copy; 2026 ケイ (degitail). All rights reserved.</span>
   </div>
 </footer>
 
