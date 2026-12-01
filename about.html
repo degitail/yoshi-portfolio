@@ -152,7 +152,7 @@
     if (i > 0) { /* pen follows the last written char */ }
     if (i < spans.length) {
       spans[i].classList.add('on');
-      el.appendChild(pen);
+      spans[i].after(pen);
       i++;
       setTimeout(step, 120 + Math.random() * 90);
     } else {
