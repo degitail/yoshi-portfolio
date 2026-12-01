@@ -444,6 +444,14 @@ a.door-card:hover, .door-card:hover { border-color: var(--accent); transform: tr
 }
 
 /* ===== ABOUT: handwriting animation ===== */
+.about-body p.hand-write {
+  font-family: 'Zen Kurenaido', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-size: clamp(1.8rem, 4.6vw, 2.6rem);
+  line-height: 1.4; letter-spacing: .02em;
+  color: var(--black);
+  min-height: 1.4em;
+  margin-bottom: 28px;
+}
 .hand-write {
   font-family: 'Zen Kurenaido', 'Hiragino Maru Gothic ProN', sans-serif;
   font-size: clamp(1.8rem, 4.6vw, 2.6rem);
@@ -472,7 +480,7 @@ a.door-card:hover, .door-card:hover { border-color: var(--accent); transform: tr
   from { transform: translateY(1px) rotate(-3deg); }
   to { transform: translateY(-3px) rotate(4deg); }
 }
-.pen-line { position: relative; }
+.pen-line { position: relative; display: inline-block; }
 .pen-line::after {
   content: ''; position: absolute; left: 0; bottom: -5px; height: 3px; width: 100%;
   background: var(--accent); border-radius: 3px;
