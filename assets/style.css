@@ -373,3 +373,14 @@ a.door-card:hover, .door-card:hover { border-color: var(--accent); transform: tr
   .timeline li { grid-template-columns: 1fr; gap: 6px; }
   .process li { grid-template-columns: 56px 1fr; }
 }
+
+/* ===== SHORTS LINK LIST ===== */
+.short-list { list-style: none; border-top: 1px solid var(--line); }
+.short-list li { border-bottom: 1px solid var(--line); }
+.short-list a { display: grid; grid-template-columns: 84px 1fr auto; gap: 20px; align-items: center; padding: 18px 8px; transition: background .2s ease, padding-left .2s ease; }
+.short-list a:hover { background: var(--bg); padding-left: 16px; }
+.short-list .ep { font-size: 1.05rem; color: var(--accent); }
+.short-list .ep-title { font-size: .98rem; color: var(--ink); }
+.short-list .ep-platform { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-4); white-space: nowrap; }
+.short-list a:hover .ep-platform { color: var(--black); }
+@media (max-width: 760px) { .short-list a { grid-template-columns: 64px 1fr; } .short-list .ep-platform { display: none; } }
