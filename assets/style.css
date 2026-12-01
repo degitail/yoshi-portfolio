@@ -442,3 +442,46 @@ a.door-card:hover, .door-card:hover { border-color: var(--accent); transform: tr
   .stripe-band { background-position: 0 0; }
   .shorts-page .short-list a:hover, .shorts-page .door-card:hover { transform: none; }
 }
+
+/* ===== ABOUT: handwriting animation ===== */
+.hand-write {
+  font-family: 'Zen Kurenaido', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-size: clamp(1.8rem, 4.6vw, 2.6rem);
+  line-height: 1.4; letter-spacing: .02em;
+  color: var(--black);
+  min-height: 1.4em;
+  margin-bottom: 28px;
+}
+.hand-write .ch { display: inline-block; opacity: 0; }
+.hand-write .ch.on { opacity: 1; animation: inkIn .22s ease-out; }
+.hand-write .ch:nth-child(odd).on { transform: rotate(-1.2deg); }
+.hand-write .ch:nth-child(even).on { transform: rotate(1deg); }
+@keyframes inkIn {
+  from { opacity: 0; transform: scale(1.35) rotate(-4deg); filter: blur(1.5px); }
+  to { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); }
+}
+.hand-write .pen {
+  display: inline-block; width: .58em; height: .58em; margin-left: 3px;
+  vertical-align: baseline;
+  animation: penBob .26s ease-in-out infinite alternate;
+  transition: opacity .5s ease;
+}
+.hand-write .pen svg { width: 100%; height: 100%; display: block; fill: var(--accent); transform: rotate(10deg); }
+.hand-write .pen.done { opacity: 0; }
+@keyframes penBob {
+  from { transform: translateY(1px) rotate(-3deg); }
+  to { transform: translateY(-3px) rotate(4deg); }
+}
+.pen-line { position: relative; }
+.pen-line::after {
+  content: ''; position: absolute; left: 0; bottom: -5px; height: 3px; width: 100%;
+  background: var(--accent); border-radius: 3px;
+  transform: scaleX(0) rotate(-.4deg); transform-origin: left center;
+  transition: transform .7s cubic-bezier(.65,0,.25,1);
+}
+.pen-line.drawn::after { transform: scaleX(1) rotate(-.4deg); }
+@media (prefers-reduced-motion: reduce) {
+  .hand-write .ch { opacity: 1; }
+  .hand-write .pen { display: none; }
+  .pen-line::after { transform: scaleX(1) rotate(-.4deg); transition: none; }
+}
