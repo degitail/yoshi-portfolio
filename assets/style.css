@@ -612,3 +612,21 @@ html.papers-armed .paper-wrap {
 html.papers-armed .paper-wrap.pasted {
   transition: transform .8s cubic-bezier(.16, 1.45, .3, 1), opacity .5s ease;
 }
+
+/* Career rows: year column is gone, use the full width */
+.paper .timeline li { grid-template-columns: 1fr; gap: 4px; }
+
+/* Paste-in as a keyframe animation: unmistakable, runs the same every time */
+@keyframes paste-in {
+  0% { opacity: 0; transform: translateY(90px) rotate(calc(var(--rot, 0deg) + 6deg)) scale(.95); }
+  55% { opacity: 1; transform: translateY(-10px) rotate(calc(var(--rot, 0deg) - 1.2deg)) scale(1.012); }
+  78% { transform: translateY(3px) rotate(calc(var(--rot, 0deg) + .4deg)) scale(.998); }
+  100% { opacity: 1; transform: translateY(0) rotate(var(--rot, 0deg)) scale(1); }
+}
+html.papers-armed .paper-wrap.pasted {
+  animation: paste-in .95s cubic-bezier(.22, 1, .36, 1) both;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.papers-armed .paper-wrap.pasted { animation: none; }
+}
