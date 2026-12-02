@@ -526,8 +526,8 @@ a.door-card:hover, .door-card:hover { border-color: var(--accent); transform: tr
   padding: 42px 46px 46px 68px;
   clip-path: polygon(0.4% 1.2%, 12% 0.2%, 31% 0.9%, 52% 0%, 74% 0.7%, 98.6% 0.3%, 99.7% 18%, 99.2% 45%, 99.8% 72%, 99.3% 98.6%, 78% 99.4%, 55% 98.8%, 30% 99.6%, 8% 99%, 0.2% 98.2%, 0.6% 70%, 0% 40%, 0.5% 15%);
 }
-.paper p { color: #2a3442; font-size: .96rem; line-height: 1.95; margin-bottom: 18px; }
-.paper b { color: #16233c; }
+.paper p { font-family: 'Zen Kurenaido', sans-serif; color: #2a3f74; font-size: 1.04rem; line-height: 1.95; margin-bottom: 18px; letter-spacing: .01em; }
+.paper b { color: #16294f; }
 .paper .about-h, .paper h3 {
   font-family: 'Zen Kurenaido', sans-serif;
   font-size: 1.55rem; color: #1d2f6e; margin: 2px 0 22px; letter-spacing: .03em;
@@ -552,18 +552,18 @@ a.door-card:hover, .door-card:hover { border-color: var(--accent); transform: tr
   background: rgba(255,255,255,.25);
 }
 .profile-list { list-style: none; margin-top: 26px; border-top: 2px dashed rgba(29,47,110,.35); padding-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
-.profile-list li { font-size: .92rem; color: #2a3442; }
+.profile-list li { font-family: 'Zen Kurenaido', sans-serif; font-size: 1rem; color: #2a3f74; }
 .profile-list span {
   display: inline-block; min-width: 86px;
   font-family: 'Zen Kurenaido', sans-serif; font-size: .95rem; color: #1d2f6e;
 }
 .paper .timeline li { border-bottom: 1px solid rgba(35,44,56,.16); padding: 15px 0; }
 .paper .timeline li:first-child { border-top: 1px solid rgba(35,44,56,.16); }
-.paper .tl-year { color: #1d2f6e; font-weight: 700; }
-.paper .timeline p { margin-bottom: 0; font-size: .9rem; }
+.paper .tl-year { font-family: 'Zen Kurenaido', sans-serif; color: #1d2f6e; font-weight: 700; }
+.paper .timeline p { margin-bottom: 0; font-size: .98rem; }
 .mini-papers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
 .paper.mini { padding: 34px 26px 30px 34px; }
-.paper.mini p { font-size: .9rem; margin-bottom: 0; }
+.paper.mini p { font-size: .98rem; margin-bottom: 0; }
 .paper .skill-row { margin-bottom: 26px; }
 .paper .skill {
   font-family: 'Zen Kurenaido', sans-serif; font-size: .98rem;
