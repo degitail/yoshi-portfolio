@@ -591,3 +591,13 @@ a.door-card:hover, .door-card:hover { border-color: var(--accent); transform: tr
 @media (prefers-reduced-motion: reduce) {
   .papers-armed .paper-wrap { opacity: 1; transform: rotate(var(--rot, 0deg)); }
 }
+
+/* skill categories on paper */
+.skill-group { margin-bottom: 20px; }
+.skill-group:last-of-type { margin-bottom: 26px; }
+.sg-label {
+  display: inline-block; margin-bottom: 9px;
+  font-family: 'Zen Kurenaido', sans-serif; font-size: 1.08rem; color: #1d2f6e;
+  border-bottom: 2px solid rgba(29,47,110,.55); padding-bottom: 1px;
+}
+.skill-group .skill-row { margin-bottom: 0; }
