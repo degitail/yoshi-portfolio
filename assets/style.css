@@ -630,3 +630,10 @@ html.papers-armed .paper-wrap.pasted {
 @media (prefers-reduced-motion: reduce) {
   html.papers-armed .paper-wrap.pasted { animation: none; }
 }
+
+/* Paste motion is driven from JS (WAAPI) for Safari compatibility;
+   keep a plain CSS transition as the fallback and disable the keyframe version. */
+html.papers-armed .paper-wrap.pasted {
+  animation: none;
+  transition: transform .8s cubic-bezier(.16, 1.45, .3, 1), opacity .5s ease;
+}

@@ -163,8 +163,22 @@
     papers.forEach(function(el){ el.classList.add('pasted'); });
   } else {
     var pio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('pasted'); pio.unobserve(e.target); } });
-    }, {threshold: 0.02, rootMargin: '0px 0px -6% 0px'});
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        pio.unobserve(el);
+        var rot = parseFloat(getComputedStyle(el).getPropertyValue('--rot')) || 0;
+        el.classList.add('pasted');
+        if (el.animate) {
+          el.animate([
+            { opacity: 0, transform: 'translateY(90px) rotate(' + (rot + 6) + 'deg) scale(.95)' },
+            { opacity: 1, transform: 'translateY(-10px) rotate(' + (rot - 1.2) + 'deg) scale(1.012)', offset: .55 },
+            { opacity: 1, transform: 'translateY(3px) rotate(' + (rot + .4) + 'deg) scale(.998)', offset: .78 },
+            { opacity: 1, transform: 'translateY(0px) rotate(' + rot + 'deg) scale(1)' }
+          ], { duration: 950, easing: 'cubic-bezier(.22,1,.36,1)' });
+        }
+      });
+    }, {threshold: 0.02, rootMargin: '0px 0px -40px 0px'});
     papers.forEach(function(el){ pio.observe(el); });
   }
   // pen underlines: draw when headings scroll into view
