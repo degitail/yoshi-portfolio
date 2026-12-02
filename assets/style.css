@@ -601,3 +601,14 @@ a.door-card:hover, .door-card:hover { border-color: var(--accent); transform: tr
   border-bottom: 2px solid rgba(29,47,110,.55); padding-bottom: 1px;
 }
 .skill-group .skill-row { margin-bottom: 0; }
+
+/* About (note page): no cat / hedgehog here either */
+.note-page .cat-dock, .note-page .hedgehog, .note-page .intro { display: none !important; }
+
+/* Paste-in, bigger and slower so the motion actually reads */
+html.papers-armed .paper-wrap {
+  transform: translateY(90px) rotate(calc(var(--rot, 0deg) + 6deg)) scale(.95);
+}
+html.papers-armed .paper-wrap.pasted {
+  transition: transform .8s cubic-bezier(.16, 1.45, .3, 1), opacity .5s ease;
+}

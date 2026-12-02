@@ -12,7 +12,6 @@
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap" rel="stylesheet">
@@ -40,7 +39,7 @@
 <section class="page-head">
   <div class="eyebrow">About — Profile</div>
   <h1>ケイ</h1>
-  <p>AIエンジニア × 人事 ／ 個人開発者（屋号: degitail）</p>
+  <p>AIエンジニア ／ 個人開発者（屋号: degitail）</p>
 </section>
 
 <section class="about-section">
@@ -48,10 +47,7 @@
 
     <div class="paper-wrap" style="--rot:-1.1deg">
       <article class="paper">
-        <div class="avatar-stamp">ケ</div>
-        <p class="hand-write" id="handWrite" aria-label="はじめまして、ケイです。">はじめまして、ケイです。</p>
-        <p>AIエンジニア × 人事という組み合わせで、業務自動化やAI活用のプロダクトを作っています。個人では企画から運用まで一人で担当し、領域は絞りません。</p>
-        <p>個人の屋号は <b>degitail</b>。表に出る名前はペンネーム「ケイ」で統一しています。</p>
+        <p>AIエンジニアとして、業務自動化やAI活用のプロダクトを作っています。個人では企画から運用まで一人で担当し、領域は絞りません。</p>
                 <ul class="profile-list">
           <li><span>Name</span>ケイ（ペンネーム）</li>
           <li><span>Business</span>degitail（屋号）</li>
@@ -65,33 +61,21 @@
       <article class="paper">
         <h3 class="about-h pen-line">経歴</h3>
         <ul class="timeline">
-          <li><span class="tl-year">2020 — 2023</span><div><b>日用品メーカー</b><p>IoT製品の開発。</p></div></li>
-          <li><span class="tl-year">2024 — 2025</span><div><b>新規事業の立ち上げ</b><p>ゼロから形にする進め方を経験。</p></div></li>
-          <li><span class="tl-year">2025 — 2026</span><div><b>人材会社</b><p>需要予測モデルを開発。</p></div></li>
-          <li><span class="tl-year">2026 —</span><div><b>AIエンジニア</b><p>岡山拠点。個人では「Digitail Expo」の主催や動画生成も。</p></div></li>
+          <li><div><b>化学系大学院</b><p>卒業</p></div></li>
+          <li><div><b>日用品メーカー</b><p>開発職</p></div></li>
+          <li><div><b>IoT製品開発</b><p>Pythonを学んで担当</p></div></li>
+          <li><div><b>社内データサイエンティスト</b><p>社内データの分析を担当</p></div></li>
+          <li><div><b>サービス系会社</b><p>転職し、需要・供給予測モデルを開発</p></div></li>
+          <li><div><b>AIエンジニア</b><p>現在・岡山拠点</p></div></li>
         </ul>
       </article>
     </div>
 
-    <div class="mini-papers">
-      <div class="paper-wrap" style="--rot:-1.6deg">
-        <article class="paper mini">
-          <h4>強み ① 即実装</h4>
-          <p>聞いたその場で動くものを作る。まず作って、触って直す。</p>
-        </article>
-      </div>
-      <div class="paper-wrap" style="--rot:1.2deg">
-        <article class="paper mini">
-          <h4>強み ② 領域横断</h4>
-          <p>AI・画像処理・動画・拡張機能など、領域をまたぐ案件が得意。</p>
-        </article>
-      </div>
-      <div class="paper-wrap" style="--rot:-.5deg">
-        <article class="paper mini">
-          <h4>強み ③ 自動化と運用</h4>
-          <p>作って終わりにせず、毎日回る仕組みまで設計する。</p>
-        </article>
-      </div>
+    <div class="paper-wrap" style="--rot:-.6deg">
+      <article class="paper">
+        <h3 class="about-h pen-line">強み</h3>
+        <p>聞いたその場で動くものを作り、領域をまたいで、毎日回る仕組みまで一人で仕上げる。</p>
+      </article>
     </div>
 
     <div class="paper-wrap" style="--rot:-.7deg">
@@ -125,6 +109,17 @@
             <span class="skill">Streamlit</span>
             <span class="skill">Chrome Extension</span>
             <span class="skill">地理空間分析</span>
+            <span class="skill">Databricks</span>
+            <span class="skill">GCP</span>
+            <span class="skill">marimo</span>
+            <span class="skill">SQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="sg-label">資格</span>
+          <div class="skill-row">
+            <span class="skill">TOEIC 810点</span>
+            <span class="skill">統計検定2級</span>
           </div>
         </div>
         <p class="about-note">運営中のショート動画は<a href="video.html" class="inline-link">リンク集ページ</a>にまとめています。作品の一覧は<a href="works.html" class="inline-link">Works</a>からどうぞ。</p>
@@ -169,7 +164,7 @@
   } else {
     var pio = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('pasted'); pio.unobserve(e.target); } });
-    }, {threshold: 0.12});
+    }, {threshold: 0.02, rootMargin: '0px 0px -6% 0px'});
     papers.forEach(function(el){ pio.observe(el); });
   }
   // pen underlines: draw when headings scroll into view
@@ -182,45 +177,7 @@
     }, {threshold: 0.4});
     lines.forEach(function(el){ io.observe(el); });
   }
-  // handwriting headline
-  var el = document.getElementById('handWrite');
-  if (!el) return;
-  var text = el.textContent;
-  if (reduce) return;
-  el.textContent = '';
-  var pen = document.createElement('span');
-  pen.className = 'pen';
-  pen.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.2-4.2L16.6 4.4a2.1 2.1 0 013 3L7.2 19.8 3 21zm14.9-14.1l-2.1-2.1 1.5-1.5a2.1 2.1 0 013 3l-1.4 1.4-1-0.8z"/></svg>';
-  var spans = text.split('').map(function(c){
-    var s = document.createElement('span');
-    s.className = 'ch';
-    s.textContent = c;
-    el.appendChild(s);
-    return s;
-  });
-  var i = 0, started = false, visible = false, introDone = false;
-  function step(){
-    if (i < spans.length) {
-      spans[i].classList.add('on');
-      spans[i].after(pen);
-      i++;
-      setTimeout(step, 140 + Math.random() * 110);
-    } else {
-      setTimeout(function(){ pen.classList.add('done'); setTimeout(function(){ if (pen.parentNode) pen.remove(); }, 600); }, 700);
-    }
-  }
-  function maybeStart(){
-    if (introDone && visible && !started) { started = true; setTimeout(step, 200); }
-  }
-  // Intro gate: the cat intro overlay is created by main.js AFTER this script runs,
-  // so wait until it has appeared and been removed (or never appears).
-  var hadIntro = document.documentElement.classList.contains('intro-pending');
-  var t0 = Date.now();
-  (function checkIntro(){
-    if (document.querySelector('.intro')) { setTimeout(checkIntro, 200); return; }
-    if (hadIntro && Date.now() - t0 < 1200) { setTimeout(checkIntro, 150); return; }
-    introDone = true; maybeStart();
-  })();
+})();
   // Visibility gate: start only when the headline is actually on screen.
   if ('IntersectionObserver' in window) {
     var io2 = new IntersectionObserver(function(entries){
