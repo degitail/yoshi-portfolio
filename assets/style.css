@@ -390,7 +390,7 @@ a.door-card:hover, .door-card:hover { border-color: var(--accent); transform: tr
 .shorts-page .cat-dock, .shorts-page .hedgehog, .shorts-page .intro { display: none !important; }
 .shorts-stripes {
   position: fixed; inset: -12% -25%; z-index: 0; pointer-events: none;
-  background: repeating-linear-gradient(135deg, rgba(255,212,0,.13) 0 26px, transparent 26px 52px);
+  background: repeating-linear-gradient(135deg, #FFD400 0 26px, #050505 26px 52px);
   transform: translateX(calc(var(--sy, 0px) * -0.55));
   will-change: transform;
 }
