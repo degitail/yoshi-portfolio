@@ -660,3 +660,6 @@ html.papers-armed .paper-wrap.pasted {
 .stats-delta { color: #7ee787; font-size: .85rem; margin-left: 6px; }
 .stats-note { color: #777; font-size: .78rem; margin-top: 26px; letter-spacing: .05em; }
 @media (max-width: 640px) { .stats-inner { padding: 44px 20px 52px; } }
+.stats-row-link { display: block; text-decoration: none; padding: 10px 12px; margin: 0 -12px; border: 2px solid transparent; transition: border-color .18s ease, background .18s ease; }
+.stats-row-link:hover { border-color: #FFD400; background: #0b0b0b; }
+.stats-ext { color: #FFD400; font-size: .85em; }
