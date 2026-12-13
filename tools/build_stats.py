@@ -10,6 +10,11 @@ import os
 import collections
 from datetime import datetime, timedelta
 
+# 既知のチャンネルURL (無いものは最も再生された動画へのリンクで代用)
+CHANNEL_URLS = {
+    ("SNSショート", "tiktok"): "https://www.tiktok.com/@sns48892",
+}
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_PATH = os.path.join(BASE, "data-src", "stats_log.csv")
 OUT_PATH = os.path.join(BASE, "assets", "stats.json")
@@ -67,6 +72,7 @@ def main():
             "subscribers": a["subscribers"],
             "delta_views": a["views"] - o.get("views", a["views"]),
             "top_video": a["top"],
+            "url": CHANNEL_URLS.get((name, platform)) or (a["top"] or {}).get("url"),
         })
 
     # 日ごとの総再生数 (その日の最後のスナップショット)
