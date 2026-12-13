@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shorts | ケイ Portfolio — 運営中のショート動画</title>
-  <meta name="description" content="ケイが運営するショート動画へのリンク集。ホラー・雑学・ペットの3ジャンル、TikTok・YouTubeのアカウントへのリンクをまとめています。">
+  <meta name="description" content="ケイが運営するショート動画へのリンク集。ホラー・雑学・SNSハック・ペットなど、TikTok・YouTubeのアカウントへのリンクと再生数ダッシュボードをまとめています。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ケイ Portfolio">
   <meta property="og:title" content="Shorts | ケイ Portfolio — 運営中のショート動画">
-  <meta property="og:description" content="運営中のショート動画へのリンク集。ホラー・雑学・ペットの各アカウントへのリンク。">
+  <meta property="og:description" content="運営中のショート動画へのリンク集と再生数ダッシュボード。">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -38,7 +38,22 @@
 <section class="page-head">
   <div class="eyebrow">Shorts — My Channels</div>
   <h1>運営中の<b>ショート動画</b></h1>
-  <p>ケイが運営しているショート動画へのリンク集です。ホラー・雑学・ペットの3ジャンルを、それぞれ別のアカウントで運営しています。各アカウントへのリンクをここにまとめています。</p>
+  <p>ケイが運営しているショート動画へのリンク集です。ジャンルごとに別アカウントで運営しています。再生数のダッシュボードと、各アカウントへのリンクをここにまとめています。</p>
+</section>
+
+
+<!-- STATS DASHBOARD -->
+<section class="stats-dash">
+  <div class="stats-inner">
+    <div class="stats-head">
+      <div class="eyebrow">Stats Dashboard</div>
+      <div class="stats-updated" id="stats-updated"></div>
+    </div>
+    <div class="stats-totals" id="stats-totals"></div>
+    <div class="stats-chart" id="stats-chart" aria-hidden="true"></div>
+    <div class="stats-channels" id="stats-channels"></div>
+    <p class="stats-note">集計対象：SNSハック系2アカウント ／ 毎週日曜更新</p>
+  </div>
 </section>
 
 <div class="stripe-band" aria-hidden="true"></div>
@@ -63,6 +78,26 @@
         <h3>雑学系 / @clawdpractice</h3>
         <p>雑学系ショート動画のYouTubeチャンネルです。</p>
         <p class="made-with">制作：Claude Codeのみ</p>
+        <span class="door-link">YouTubeを開く &rarr;</span>
+      </a>
+      <a href="https://youtube.com/shorts/8v66qPyZUT8" class="door-card reveal" target="_blank" rel="noopener">
+        <div class="tag-line">SNS Hack — YouTube Shorts</div>
+        <h3>SNSハック系 / YouTube</h3>
+        <p>「SNSをハックする天使ちゃん」。SNS運用のテクニックをショート動画で発信しています。</p>
+        <p class="made-with">制作：ChatGPT ✖️ Claude Code</p>
+        <span class="door-link">YouTubeで見る &rarr;</span>
+      </a>
+      <a href="https://www.tiktok.com/@sns48892" class="door-card reveal" target="_blank" rel="noopener">
+        <div class="tag-line">SNS Hack — TikTok</div>
+        <h3>SNSハック系 / @sns48892</h3>
+        <p>SNS運用テクニックのTikTokアカウントです。</p>
+        <p class="made-with">制作：ChatGPT ✖️ Claude Code</p>
+        <span class="door-link">TikTokを開く &rarr;</span>
+      </a>
+      <a href="https://youtube.com/channel/UCM2NA_R9CtYDE6rzHdtVBmw" class="door-card reveal" target="_blank" rel="noopener">
+        <div class="tag-line">New — YouTube Shorts</div>
+        <h3>誰ソ彼のルーチン / YouTube</h3>
+        <p>新しく始めたYouTubeチャンネルです。</p>
         <span class="door-link">YouTubeを開く &rarr;</span>
       </a>
       <a href="https://www.tiktok.com/@donchankawaii" class="door-card reveal" target="_blank" rel="noopener">
@@ -113,6 +148,87 @@
     if(!ticking){ ticking=true; requestAnimationFrame(update); }
   }, {passive:true});
   update();
+})();
+</script>
+
+<script>
+(function () {
+  var fmt = function (n) { return n.toLocaleString('ja-JP'); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(el, target) {
+    if (reduce || target === 0) { el.textContent = fmt(target); return; }
+    var start = null, dur = 1100;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  fetch('assets/stats.json').then(function (r) { return r.json(); }).then(function (d) {
+    document.getElementById('stats-updated').textContent = '更新：' + d.updated_at.replace(/-/g, '/');
+    var tiles = [
+      { label: '総再生数', value: d.totals.views },
+      { label: '週間増加', value: d.totals.delta_views, prefix: '+' },
+      { label: '動画本数', value: d.totals.videos },
+      { label: 'いいね', value: d.totals.likes }
+    ];
+    if (d.totals.subscribers !== null) tiles.splice(2, 0, { label: '登録者・フォロワー', value: d.totals.subscribers });
+    var totalsEl = document.getElementById('stats-totals');
+    tiles.forEach(function (tile) {
+      var div = document.createElement('div');
+      div.className = 'stats-tile';
+      div.innerHTML = '<div class="stats-num"></div><div class="stats-label">' + tile.label + '</div>';
+      totalsEl.appendChild(div);
+      var numEl = div.querySelector('.stats-num');
+      if (tile.prefix) {
+        var span = document.createElement('span');
+        numEl.textContent = tile.prefix;
+        numEl.appendChild(span);
+        countUp(span, tile.value);
+      } else {
+        countUp(numEl, tile.value);
+      }
+    });
+    // trend sparkline
+    var s = d.series;
+    if (s.length > 1) {
+      var w = 720, h = 120, pad = 6;
+      var min = Math.min.apply(null, s.map(function (p) { return p.views; }));
+      var max = Math.max.apply(null, s.map(function (p) { return p.views; }));
+      var pts = s.map(function (p, i) {
+        var x = pad + (w - pad * 2) * i / (s.length - 1);
+        var y = h - pad - (h - pad * 2) * (p.views - min) / Math.max(max - min, 1);
+        return [x.toFixed(1), y.toFixed(1)];
+      });
+      var line = pts.map(function (p) { return p.join(','); }).join(' ');
+      var area = pad + ',' + (h - pad) + ' ' + line + ' ' + (w - pad) + ',' + (h - pad);
+      document.getElementById('stats-chart').innerHTML =
+        '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="総再生数の推移">' +
+        '<polygon points="' + area + '" fill="rgba(255,212,0,.18)"></polygon>' +
+        '<polyline points="' + line + '" fill="none" stroke="#FFD400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>' +
+        '<circle cx="' + pts[pts.length - 1][0] + '" cy="' + pts[pts.length - 1][1] + '" r="5" fill="#FFD400"></circle></svg>' +
+        '<div class="stats-chart-cap"><span>' + s[0].date.replace(/-/g, '/') + '</span><span>総再生数の推移</span><span>' + s[s.length - 1].date.replace(/-/g, '/') + '</span></div>';
+    }
+    // channel rows
+    var maxViews = Math.max.apply(null, d.channels.map(function (c) { return c.views; }));
+    var chEl = document.getElementById('stats-channels');
+    d.channels.forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'stats-row';
+      var delta = c.delta_views > 0 ? '<span class="stats-delta">+' + fmt(c.delta_views) + ' /週</span>' : '';
+      var subs = c.subscribers !== null ? ' ・ 登録者 ' + fmt(c.subscribers) : '';
+      row.innerHTML =
+        '<div class="stats-row-head"><span class="stats-ch-name">' + c.name + '</span>' +
+        '<span class="stats-ch-meta">' + (c.platform === 'youtube' ? 'YouTube' : 'TikTok') + ' ・ ' + c.videos + '本' + subs + '</span></div>' +
+        '<div class="stats-bar"><div class="stats-bar-fill" style="width:' + Math.round(c.views / maxViews * 100) + '%"></div></div>' +
+        '<div class="stats-row-num">' + fmt(c.views) + ' 再生 ' + delta + '</div>';
+      chEl.appendChild(row);
+    });
+  }).catch(function () {
+    document.querySelector('.stats-dash').style.display = 'none';
+  });
 })();
 </script>
 </body>

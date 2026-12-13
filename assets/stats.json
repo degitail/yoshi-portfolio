@@ -1,0 +1,73 @@
+{
+  "updated_at": "2026-12-13",
+  "prev_at": "2026-12-06",
+  "totals": {
+    "views": 4507,
+    "likes": 154,
+    "videos": 28,
+    "subscribers": null,
+    "delta_views": 1272
+  },
+  "channels": [
+    {
+      "name": "SNSショート",
+      "platform": "tiktok",
+      "views": 2521,
+      "likes": 148,
+      "videos": 13,
+      "subscribers": null,
+      "delta_views": 860,
+      "top_video": {
+        "views": 313,
+        "url": "https://www.tiktok.com/@sns48892/video/7713191947090808070"
+      }
+    },
+    {
+      "name": "SNSをハックする天使ちゃん",
+      "platform": "youtube",
+      "views": 1986,
+      "likes": 6,
+      "videos": 15,
+      "subscribers": null,
+      "delta_views": 412,
+      "top_video": {
+        "views": 708,
+        "url": "https://youtube.com/shorts/8v66qPyZUT8"
+      }
+    }
+  ],
+  "series": [
+    {
+      "date": "2026-12-05",
+      "views": 3231
+    },
+    {
+      "date": "2026-12-06",
+      "views": 3235
+    },
+    {
+      "date": "2026-12-08",
+      "views": 4166
+    },
+    {
+      "date": "2026-12-09",
+      "views": 4410
+    },
+    {
+      "date": "2026-12-10",
+      "views": 4450
+    },
+    {
+      "date": "2026-12-11",
+      "views": 4474
+    },
+    {
+      "date": "2026-12-12",
+      "views": 4490
+    },
+    {
+      "date": "2026-12-13",
+      "views": 4507
+    }
+  ]
+}
