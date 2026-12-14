@@ -53,7 +53,7 @@
     <div class="stats-totals" id="stats-totals"></div>
     <div class="stats-chart" id="stats-chart" aria-hidden="true"></div>
     <div class="stats-channels" id="stats-channels"></div>
-    <p class="stats-note">再生数の集計は現在SNSハック系2アカウントのみ（他は未集計）／ 毎週日曜更新</p>
+    <p class="stats-note">SNSハック系は自前集計、他は公開ページの数値 ／ 毎週日曜更新</p>
   </div>
 </section>
 
@@ -67,7 +67,7 @@
       <h2 class="section-title">ジャンル別アカウント</h2>
     </div>
     <div class="doors doors-2">
-         <a href="https://youtube.com/shorts/k1tni19g-Ro" class="door-card reveal" target="_blank" rel="noopener">
+         <a href="https://www.youtube.com/@testtest-s5c" class="door-card reveal" target="_blank" rel="noopener">
         <div class="tag-line">Horror — YouTube Shorts</div>
         <h3>ホラー系 / YouTube</h3>
         <p>ホラー系ショート動画のYouTubeチャンネルです。</p>
@@ -215,10 +215,11 @@
       var href = c.url || (c.top_video && c.top_video.url);
       var head = '<div class="stats-row-head"><span class="stats-ch-name">' + c.name + ' <span class="stats-ext">&#8599;</span></span>';
       if (c.views === null) {
+        var alt = c.followers ? 'フォロワー ' + fmt(c.followers) + (c.videos ? ' ・ ' + c.videos + '本' : '') : '未集計';
         row.innerHTML =
           '<a class="stats-row-link" href="' + href + '" target="_blank" rel="noopener">' + head +
           '<span class="stats-ch-meta">' + (c.platform === 'youtube' ? 'YouTube' : 'TikTok') + '</span></div>' +
-          '<div class="stats-row-num stats-unmeasured">未集計</div></a>';
+          '<div class="stats-row-num' + (c.followers ? '' : ' stats-unmeasured') + '">' + alt + '</div></a>';
       } else {
         var delta = c.delta_views > 0 ? '<span class="stats-delta">+' + fmt(c.delta_views) + ' /週</span>' : '';
         var subs = c.subscribers !== null ? ' ・ 登録者 ' + fmt(c.subscribers) : '';

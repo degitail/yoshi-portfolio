@@ -2,34 +2,38 @@
   "updated_at": "2026-12-13",
   "prev_at": "2026-12-06",
   "totals": {
-    "views": 4507,
-    "likes": 154,
-    "videos": 28,
-    "subscribers": null,
+    "views": 115225,
+    "likes": 17954,
+    "videos": 291,
+    "subscribers": 102,
     "delta_views": 1272
   },
   "channels": [
     {
       "name": "ホラー系",
       "platform": "youtube",
-      "views": null,
+      "views": 19000,
       "likes": null,
-      "videos": null,
-      "subscribers": null,
+      "videos": 26,
+      "subscribers": 43,
+      "followers": null,
       "delta_views": null,
       "top_video": null,
-      "url": "https://youtube.com/shorts/k1tni19g-Ro"
+      "url": "https://www.youtube.com/@testtest-s5c",
+      "source": "public"
     },
     {
       "name": "雑学系 @clawdpractice",
       "platform": "youtube",
-      "views": null,
+      "views": 88621,
       "likes": null,
-      "videos": null,
-      "subscribers": null,
+      "videos": 78,
+      "subscribers": 57,
+      "followers": null,
       "delta_views": null,
       "top_video": null,
-      "url": "https://www.youtube.com/@clawdpractice"
+      "url": "https://www.youtube.com/@clawdpractice",
+      "source": "public"
     },
     {
       "name": "SNSをハックする天使ちゃん",
@@ -62,26 +66,31 @@
     {
       "name": "誰ソ彼のルーチン",
       "platform": "youtube",
-      "views": null,
+      "views": 3097,
       "likes": null,
-      "videos": null,
-      "subscribers": null,
+      "videos": 3,
+      "subscribers": 2,
+      "followers": null,
       "delta_views": null,
       "top_video": null,
-      "url": "https://youtube.com/channel/UCM2NA_R9CtYDE6rzHdtVBmw"
+      "url": "https://youtube.com/channel/UCM2NA_R9CtYDE6rzHdtVBmw",
+      "source": "public"
     },
     {
       "name": "ペット系 @donchankawaii",
       "platform": "tiktok",
       "views": null,
-      "likes": null,
-      "videos": null,
+      "likes": 17800,
+      "videos": 156,
       "subscribers": null,
+      "followers": 1116,
       "delta_views": null,
       "top_video": null,
-      "url": "https://www.tiktok.com/@donchankawaii"
+      "url": "https://www.tiktok.com/@donchankawaii",
+      "source": "public"
     }
   ],
+  "public_fetched_at": "2026-12-14",
   "series": [
     {
       "date": "2026-12-05",
