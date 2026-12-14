@@ -698,3 +698,4 @@ html.papers-armed .paper-wrap.pasted {
   .plain-thumb img { width: 88px; height: 60px; }
   .plain-item { gap: 16px; }
 }
+.stats-unmeasured { color: #8a8a8a; }

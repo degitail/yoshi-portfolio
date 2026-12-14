@@ -53,7 +53,7 @@
     <div class="stats-totals" id="stats-totals"></div>
     <div class="stats-chart" id="stats-chart" aria-hidden="true"></div>
     <div class="stats-channels" id="stats-channels"></div>
-    <p class="stats-note">集計対象：SNSハック系2アカウント ／ 毎週日曜更新</p>
+    <p class="stats-note">再生数の集計は現在SNSハック系2アカウントのみ（他は未集計）／ 毎週日曜更新</p>
   </div>
 </section>
 
@@ -206,20 +206,28 @@
         '<div class="stats-chart-cap"><span>' + s[0].date.replace(/-/g, '/') + '</span><span>総再生数の推移</span><span>' + s[s.length - 1].date.replace(/-/g, '/') + '</span></div>';
     }
     // channel rows
-    var maxViews = Math.max.apply(null, d.channels.map(function (c) { return c.views; }));
+    var measuredViews = d.channels.filter(function (c) { return c.views !== null; }).map(function (c) { return c.views; });
+    var maxViews = measuredViews.length ? Math.max.apply(null, measuredViews) : 1;
     var chEl = document.getElementById('stats-channels');
     d.channels.forEach(function (c) {
       var row = document.createElement('div');
       row.className = 'stats-row';
-      var delta = c.delta_views > 0 ? '<span class="stats-delta">+' + fmt(c.delta_views) + ' /週</span>' : '';
-      var subs = c.subscribers !== null ? ' ・ 登録者 ' + fmt(c.subscribers) : '';
       var href = c.url || (c.top_video && c.top_video.url);
-      row.innerHTML =
-        '<a class="stats-row-link" href="' + href + '" target="_blank" rel="noopener">' +
-        '<div class="stats-row-head"><span class="stats-ch-name">' + c.name + ' <span class="stats-ext">&#8599;</span></span>' +
-        '<span class="stats-ch-meta">' + (c.platform === 'youtube' ? 'YouTube' : 'TikTok') + ' ・ ' + c.videos + '本' + subs + '</span></div>' +
-        '<div class="stats-bar"><div class="stats-bar-fill" style="width:' + Math.round(c.views / maxViews * 100) + '%"></div></div>' +
-        '<div class="stats-row-num">' + fmt(c.views) + ' 再生 ' + delta + '</div></a>';
+      var head = '<div class="stats-row-head"><span class="stats-ch-name">' + c.name + ' <span class="stats-ext">&#8599;</span></span>';
+      if (c.views === null) {
+        row.innerHTML =
+          '<a class="stats-row-link" href="' + href + '" target="_blank" rel="noopener">' + head +
+          '<span class="stats-ch-meta">' + (c.platform === 'youtube' ? 'YouTube' : 'TikTok') + '</span></div>' +
+          '<div class="stats-row-num stats-unmeasured">未集計</div></a>';
+      } else {
+        var delta = c.delta_views > 0 ? '<span class="stats-delta">+' + fmt(c.delta_views) + ' /週</span>' : '';
+        var subs = c.subscribers !== null ? ' ・ 登録者 ' + fmt(c.subscribers) : '';
+        row.innerHTML =
+          '<a class="stats-row-link" href="' + href + '" target="_blank" rel="noopener">' + head +
+          '<span class="stats-ch-meta">' + (c.platform === 'youtube' ? 'YouTube' : 'TikTok') + ' ・ ' + c.videos + '本' + subs + '</span></div>' +
+          '<div class="stats-bar"><div class="stats-bar-fill" style="width:' + Math.round(c.views / maxViews * 100) + '%"></div></div>' +
+          '<div class="stats-row-num">' + fmt(c.views) + ' 再生 ' + delta + '</div></a>';
+      }
       chEl.appendChild(row);
     });
   }).catch(function () {
