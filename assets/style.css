@@ -663,3 +663,38 @@ html.papers-armed .paper-wrap.pasted {
 .stats-row-link { display: block; text-decoration: none; padding: 10px 12px; margin: 0 -12px; border: 2px solid transparent; transition: border-color .18s ease, background .18s ease; }
 .stats-row-link:hover { border-color: #FFD400; background: #0b0b0b; }
 .stats-ext { color: #FFD400; font-size: .85em; }
+
+/* ===== de-AI pass (2026-12-14): plain, list-based, no decorative motion ===== */
+.js .reveal { opacity: 1; transform: none; transition: none; }
+.eyebrow { display: none; }
+.shorts-page .eyebrow { display: block; }
+.hero { padding: 72px 32px 56px; }
+.hero h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 20px; }
+.hero p { margin-bottom: 0; }
+.page-head { padding-top: 64px; }
+.page-head h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.tech { border: none; padding: 0; background: none; color: var(--gray-4); font-size: .8rem; }
+.tech-row { gap: 0; }
+.tech + .tech::before { content: ' / '; color: var(--gray-4); }
+.door-card { box-shadow: none; }
+.plain-section { max-width: 1080px; margin: 0 auto; padding: 48px 32px; border-bottom: 1px solid var(--line); }
+.plain-section h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 24px; }
+.plain-section p { color: var(--gray-6); max-width: 640px; }
+.log-list { list-style: none; }
+.log-list li { display: flex; gap: 20px; padding: 10px 0; border-bottom: 1px dotted var(--line); color: var(--gray-6); font-size: .95rem; }
+.log-list .when { flex: 0 0 76px; color: var(--gray-4); font-size: .85rem; padding-top: 2px; }
+.plain-list { list-style: none; }
+.plain-item { display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.plain-item:first-child { padding-top: 4px; }
+.plain-thumb { flex: 0 0 128px; }
+.plain-thumb img { width: 128px; height: 84px; object-fit: cover; display: block; border: 1px solid var(--line); }
+.plain-body h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.plain-body h3 a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gray-2); }
+.plain-body h3 a:hover { text-decoration-color: var(--black); }
+.plain-body p { color: var(--gray-6); font-size: .92rem; margin-bottom: 6px; }
+.plain-meta { color: var(--gray-4); font-size: .8rem; }
+@media (max-width: 640px) {
+  .plain-thumb { flex-basis: 88px; }
+  .plain-thumb img { width: 88px; height: 60px; }
+  .plain-item { gap: 16px; }
+}

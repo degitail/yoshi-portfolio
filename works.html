@@ -36,124 +36,85 @@
 </header>
 
 <section class="page-head">
-  <div class="eyebrow">Works — Products &amp; Prototypes</div>
-  <h1>つくってきた、<br><b>9つのプロダクト。</b></h1>
-  <p>個人開発として、企画・設計・実装・配布までを一人で担当してきた作品です。AI・画像処理・地理空間分析・自動化ツール・ブラウザ拡張機能・AIエージェントなど、領域を限定せず手を動かしています。運営中のショート動画は<a href="video.html" class="inline-link">リンク集ページ</a>にまとめています。</p>
+  <h1>作品</h1>
+  <p>個人で作ったものの一覧です。企画から実装、配布や運用まで一人でやっています。運営中のショート動画は<a href="video.html" class="inline-link">Shorts</a>、検証の記録は<a href="column.html" class="inline-link">コラム</a>にあります。</p>
 </section>
 
-<section class="work-grid-section">
-  <div class="work-grid-inner">
-    <div class="work-grid">
-
-      <a href="work-automosaic.html" class="work-card reveal">
-        <div class="visual photo">
-          <img src="assets/%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF.png" alt="AutoMosaic - AI物体検出による動画自動編集ツール" loading="lazy" decoding="async">
-          <span class="num serif">01</span>
-        </div>
-        <div class="tag-line">Computer Vision</div>
-        <h3>AI物体検出による動画自動編集ツール</h3>
-        <p class="desc">対象領域をフレーム単位で検出し、自動編集するデスクトップアプリ。ライセンス認証・配布まで構築。</p>
-        <div class="tech-row">
-          <span class="tech">Python</span><span class="tech">OpenCV</span><span class="tech">Tkinter</span>
-        </div>
-      </a>
-
-      <a href="work-tradearea.html" class="work-card reveal">
-        <div class="visual photo">
-          <img src="assets/%E5%95%86%E5%9C%8F.png" alt="商圏・カニバリ分析ダッシュボード" loading="lazy" decoding="async">
-          <span class="num serif">02</span>
-        </div>
-        <div class="tag-line">Geospatial Analysis</div>
-        <h3>商圏・カニバリ分析ダッシュボード</h3>
-        <p class="desc">Huffモデル・Voronoi・アイソクロンで店舗の商圏重複を可視化するStreamlitアプリ。</p>
-        <div class="tech-row">
-          <span class="tech">Streamlit</span><span class="tech">Folium</span><span class="tech">Shapely</span>
-        </div>
-      </a>
-
-      <a href="work-persona.html" class="work-card reveal">
-        <div class="visual photo">
-          <img src="assets/%E3%83%9A%E3%83%AB%E3%82%BD%E3%83%8A.png" alt="AIペルソナによるRAG評価システム" loading="lazy" decoding="async">
-          <span class="num serif">03</span>
-        </div>
-        <div class="tag-line">AI / RAG</div>
-        <h3>AIペルソナによるRAG評価システム</h3>
-        <p class="desc">大規模ペルソナデータセットを用いてRAGの回答品質を自動評価するパイプライン。</p>
-        <div class="tech-row">
-          <span class="tech">Python</span><span class="tech">RAG</span><span class="tech">LLM API</span>
-        </div>
-      </a>
-
-      <a href="work-manga.html" class="work-card reveal">
-        <div class="visual photo">
-          <img src="assets/manga-translate-thumb.jpg" alt="漫画原稿の吹き出し翻訳ツール" loading="lazy" decoding="async">
-          <span class="num serif">04</span>
-        </div>
-        <div class="tag-line">AI / Localization</div>
-        <h3>漫画原稿の吹き出し翻訳ツール</h3>
-        <p class="desc">吹き出しを検出・OCR・英訳し、英文の吹き出しへ差し替えるローカルWebアプリ。</p>
-        <div class="tech-row">
-          <span class="tech">Python</span><span class="tech">Canvas</span>
-        </div>
-      </a>
-
-      <a href="work-shorts.html" class="work-card reveal">
-        <div class="visual p6"><span class="num serif">05</span></div>
-        <div class="tag-line">Content Automation</div>
-        <h3>動画自動生成パイプライン</h3>
-        <p class="desc">台本生成・音声合成・動画編集・サムネイル作成までを一気通貫で自動化。</p>
-        <div class="tech-row">
-          <span class="tech">Python</span><span class="tech">音声合成</span><span class="tech">LP制作</span>
-        </div>
-      </a>
-
-      <a href="work-aquarium.html" class="work-card reveal">
-        <div class="visual photo">
-          <img src="assets/aquarium-thumb.png" alt="実写素材でつくるインタラクティブ水槽システム" loading="lazy" decoding="async">
-          <span class="num serif">06</span>
-        </div>
-        <div class="tag-line">Interactive Art / Web App</div>
-        <h3>実写素材でつくるインタラクティブ水槽システム</h3>
-        <p class="desc">実写の魚やサンゴを配置し、泳ぎや水中表現を楽しめるインタラクティブ水槽。</p>
-        <div class="tech-row">
-          <span class="tech">HTML5 Canvas</span><span class="tech">JavaScript</span>
-        </div>
-      </a>
-
-<a href="work-reservation-ai.html" class="work-card reveal">
-        <div class="visual p3"><span class="num serif">07</span></div>
-        <div class="tag-line">AI Voice Agent</div>
-        <h3>AI自動電話予約システム</h3>
-        <p class="desc">Twilio × OpenAI Realtimeで、電話予約の受付・確定・LINE通知までを24時間自動化。応答は0.5秒以下。</p>
-        <div class="tech-row">
-          <span class="tech">Node.js</span><span class="tech">OpenAI Realtime</span><span class="tech">Twilio</span>
-        </div>
-      </a>
-
-      <a href="work-pet.html" class="work-card reveal">
-        <div class="visual photo">
-          <img src="assets/pet-frame.jpg" alt="視聴ナッジ用Chrome拡張機能" loading="lazy" decoding="async">
-          <span class="num serif">08</span>
-        </div>
-        <div class="tag-line">Browser Extension</div>
-        <h3>視聴ナッジ用Chrome拡張機能</h3>
-        <p class="desc">YouTubeやXを見すぎるとペットが現れて休憩を促す、デジタルウェルビーイングの拡張機能。</p>
-        <div class="tech-row">
-          <span class="tech">Chrome Extension</span><span class="tech">JavaScript</span>
-        </div>
-      </a>
-
-      <a href="work-execbot.html" class="work-card reveal">
-        <div class="visual p2"><span class="num serif">09</span></div>
-        <div class="tag-line">AI Roleplay</div>
-        <h3>AI重役ロールプレイボット</h3>
-        <p class="desc">実在の発言記録から「厳しい重役」を再現し、プレゼンの壁打ち相手になるAIボット。</p>
-        <div class="tech-row">
-          <span class="tech">Python</span><span class="tech">Claude API</span>
-        </div>
-      </a>
-    </div>
-  </div>
+<section class="plain-section" style="border-bottom:none; padding-top:16px;">
+  <ul class="plain-list">
+    <li class="plain-item">
+      <div class="plain-thumb"><img src="assets/%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="plain-body">
+        <h3><a href="work-automosaic.html">AI物体検出による動画自動編集ツール</a></h3>
+        <p>対象領域をフレーム単位で検出し、自動編集するデスクトップアプリ。ライセンス認証・配布まで構築。</p>
+        <div class="plain-meta">Computer Vision / Python / OpenCV / Tkinter</div>
+      </div>
+    </li>
+    <li class="plain-item">
+      <div class="plain-thumb"><img src="assets/%E5%95%86%E5%9C%8F.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="plain-body">
+        <h3><a href="work-tradearea.html">商圏・カニバリ分析ダッシュボード</a></h3>
+        <p>Huffモデル・Voronoi・アイソクロンで店舗の商圏重複を可視化するStreamlitアプリ。</p>
+        <div class="plain-meta">Geospatial Analysis / Streamlit / Folium / Shapely</div>
+      </div>
+    </li>
+    <li class="plain-item">
+      <div class="plain-thumb"><img src="assets/%E3%83%9A%E3%83%AB%E3%82%BD%E3%83%8A.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="plain-body">
+        <h3><a href="work-persona.html">AIペルソナによるRAG評価システム</a></h3>
+        <p>大規模ペルソナデータセットを用いてRAGの回答品質を自動評価するパイプライン。</p>
+        <div class="plain-meta">AI / RAG / Python / RAG / LLM API</div>
+      </div>
+    </li>
+    <li class="plain-item">
+      <div class="plain-thumb"><img src="assets/manga-translate-thumb.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="plain-body">
+        <h3><a href="work-manga.html">漫画原稿の吹き出し翻訳ツール</a></h3>
+        <p>吹き出しを検出・OCR・英訳し、英文の吹き出しへ差し替えるローカルWebアプリ。</p>
+        <div class="plain-meta">AI / Localization / Python / Canvas</div>
+      </div>
+    </li>
+    <li class="plain-item">
+      
+      <div class="plain-body">
+        <h3><a href="work-shorts.html">動画自動生成パイプライン</a></h3>
+        <p>台本生成・音声合成・動画編集・サムネイル作成までを一気通貫で自動化。</p>
+        <div class="plain-meta">Content Automation / Python / 音声合成 / LP制作</div>
+      </div>
+    </li>
+    <li class="plain-item">
+      <div class="plain-thumb"><img src="assets/aquarium-thumb.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="plain-body">
+        <h3><a href="work-aquarium.html">実写素材でつくるインタラクティブ水槽システム</a></h3>
+        <p>実写の魚やサンゴを配置し、泳ぎや水中表現を楽しめるインタラクティブ水槽。</p>
+        <div class="plain-meta">Interactive Art / Web App / HTML5 Canvas / JavaScript</div>
+      </div>
+    </li>
+    <li class="plain-item">
+      
+      <div class="plain-body">
+        <h3><a href="work-reservation-ai.html">AI自動電話予約システム</a></h3>
+        <p>Twilio × OpenAI Realtimeで、電話予約の受付・確定・LINE通知までを24時間自動化。応答は0.5秒以下。</p>
+        <div class="plain-meta">AI Voice Agent / Node.js / OpenAI Realtime / Twilio</div>
+      </div>
+    </li>
+    <li class="plain-item">
+      <div class="plain-thumb"><img src="assets/pet-frame.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="plain-body">
+        <h3><a href="work-pet.html">視聴ナッジ用Chrome拡張機能</a></h3>
+        <p>YouTubeやXを見すぎるとペットが現れて休憩を促す、デジタルウェルビーイングの拡張機能。</p>
+        <div class="plain-meta">Browser Extension / Chrome Extension / JavaScript</div>
+      </div>
+    </li>
+    <li class="plain-item">
+      
+      <div class="plain-body">
+        <h3><a href="work-execbot.html">AI重役ロールプレイボット</a></h3>
+        <p>実在の発言記録から「厳しい重役」を再現し、プレゼンの壁打ち相手になるAIボット。</p>
+        <div class="plain-meta">AI Roleplay / Python / Claude API</div>
+      </div>
+    </li>
+  </ul>
 </section>
 
 <footer>
@@ -168,8 +129,8 @@
     </nav>
   </div>
   <div class="footer-bottom">
-    <span>ケイ — Individual Developer Portfolio / 屋号: degitail</span>
-    <span>&copy; 2026 ケイ (degitail). All rights reserved.</span>
+    <span>ケイ（屋号: degitail）</span>
+    <span>&copy; 2026 ケイ</span>
   </div>
 </footer>
 
