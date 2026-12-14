@@ -34,6 +34,7 @@ KNOWN_ACCOUNTS = [
 ]
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PUBLIC_PATH = os.path.join(BASE, "tools", "public_stats.json")
 CSV_PATH = os.path.join(BASE, "data-src", "stats_log.csv")
 OUT_PATH = os.path.join(BASE, "assets", "stats.json")
 
@@ -78,6 +79,14 @@ def main():
     cur = aggregate(latest)
     old = aggregate(prev) if prev else {}
 
+    public_accounts = {}
+    public_fetched_at = None
+    if os.path.exists(PUBLIC_PATH):
+        with open(PUBLIC_PATH, encoding="utf-8") as f:
+            pub_data = json.load(f)
+        public_accounts = pub_data.get("accounts", {})
+        public_fetched_at = pub_data.get("fetched_at")
+
     channels = []
     seen_keys = set()
     for acct in KNOWN_ACCOUNTS:
@@ -98,16 +107,19 @@ def main():
                 "url": acct["url"] or CHANNEL_URLS.get(key) or (a["top"] or {}).get("url"),
             })
         else:
+            pub = public_accounts.get(acct["name"], {})
             channels.append({
                 "name": acct["name"],
                 "platform": acct["platform"],
-                "views": None,
-                "likes": None,
-                "videos": None,
-                "subscribers": None,
+                "views": pub.get("views"),
+                "likes": pub.get("likes"),
+                "videos": pub.get("videos"),
+                "subscribers": pub.get("subscribers"),
+                "followers": pub.get("followers"),
                 "delta_views": None,
                 "top_video": None,
                 "url": acct["url"],
+                "source": "public" if pub else None,
             })
     # CSVにあって既知リストに無いチャンネルも落とさず末尾に出す
     for (name, platform), a in sorted(cur.items(), key=lambda kv: -kv[1]["views"]):
@@ -138,11 +150,11 @@ def main():
     measured = [c for c in channels if c["views"] is not None]
     totals = {
         "views": sum(c["views"] for c in measured),
-        "likes": sum(c["likes"] for c in measured),
-        "videos": sum(c["videos"] for c in measured),
+        "likes": sum(c["likes"] or 0 for c in channels),
+        "videos": sum(c["videos"] or 0 for c in channels),
         "subscribers": (sum(c["subscribers"] for c in channels if c["subscribers"] is not None)
                         if any(c["subscribers"] is not None for c in channels) else None),
-        "delta_views": sum(c["delta_views"] for c in measured),
+        "delta_views": sum(c["delta_views"] or 0 for c in measured),
     }
 
     data = {
@@ -150,6 +162,7 @@ def main():
         "prev_at": prev[:10] if prev else None,
         "totals": totals,
         "channels": channels,
+        "public_fetched_at": public_fetched_at,
         "series": series,
     }
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
