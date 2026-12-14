@@ -10,18 +10,26 @@
   },
   "channels": [
     {
-      "name": "SNSショート",
-      "platform": "tiktok",
-      "views": 2521,
-      "likes": 148,
-      "videos": 13,
+      "name": "ホラー系",
+      "platform": "youtube",
+      "views": null,
+      "likes": null,
+      "videos": null,
       "subscribers": null,
-      "delta_views": 860,
-      "top_video": {
-        "views": 313,
-        "url": "https://www.tiktok.com/@sns48892/video/7713191947090808070"
-      },
-      "url": "https://www.tiktok.com/@sns48892"
+      "delta_views": null,
+      "top_video": null,
+      "url": "https://youtube.com/shorts/k1tni19g-Ro"
+    },
+    {
+      "name": "雑学系 @clawdpractice",
+      "platform": "youtube",
+      "views": null,
+      "likes": null,
+      "videos": null,
+      "subscribers": null,
+      "delta_views": null,
+      "top_video": null,
+      "url": "https://www.youtube.com/@clawdpractice"
     },
     {
       "name": "SNSをハックする天使ちゃん",
@@ -36,6 +44,42 @@
         "url": "https://youtube.com/shorts/8v66qPyZUT8"
       },
       "url": "https://youtube.com/shorts/8v66qPyZUT8"
+    },
+    {
+      "name": "SNSショート @sns48892",
+      "platform": "tiktok",
+      "views": 2521,
+      "likes": 148,
+      "videos": 13,
+      "subscribers": null,
+      "delta_views": 860,
+      "top_video": {
+        "views": 313,
+        "url": "https://www.tiktok.com/@sns48892/video/7713191947090808070"
+      },
+      "url": "https://www.tiktok.com/@sns48892"
+    },
+    {
+      "name": "誰ソ彼のルーチン",
+      "platform": "youtube",
+      "views": null,
+      "likes": null,
+      "videos": null,
+      "subscribers": null,
+      "delta_views": null,
+      "top_video": null,
+      "url": "https://youtube.com/channel/UCM2NA_R9CtYDE6rzHdtVBmw"
+    },
+    {
+      "name": "ペット系 @donchankawaii",
+      "platform": "tiktok",
+      "views": null,
+      "likes": null,
+      "videos": null,
+      "subscribers": null,
+      "delta_views": null,
+      "top_video": null,
+      "url": "https://www.tiktok.com/@donchankawaii"
     }
   ],
   "series": [

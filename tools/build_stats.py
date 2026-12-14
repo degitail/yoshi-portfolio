@@ -15,6 +15,24 @@ CHANNEL_URLS = {
     ("SNSショート", "tiktok"): "https://www.tiktok.com/@sns48892",
 }
 
+# Shortsページに載っている全アカウント (カードの並び順)。
+# csv_key が stats_log.csv の (channel, platform) と一致すれば集計値を入れる。
+# 一致しないものは views=None (未集計) として行だけ出す。
+KNOWN_ACCOUNTS = [
+    {"name": "ホラー系", "platform": "youtube",
+     "url": "https://youtube.com/shorts/k1tni19g-Ro", "csv_key": None},
+    {"name": "雑学系 @clawdpractice", "platform": "youtube",
+     "url": "https://www.youtube.com/@clawdpractice", "csv_key": None},
+    {"name": "SNSをハックする天使ちゃん", "platform": "youtube",
+     "url": None, "csv_key": ("SNSをハックする天使ちゃん", "youtube")},
+    {"name": "SNSショート @sns48892", "platform": "tiktok",
+     "url": "https://www.tiktok.com/@sns48892", "csv_key": ("SNSショート", "tiktok")},
+    {"name": "誰ソ彼のルーチン", "platform": "youtube",
+     "url": "https://youtube.com/channel/UCM2NA_R9CtYDE6rzHdtVBmw", "csv_key": None},
+    {"name": "ペット系 @donchankawaii", "platform": "tiktok",
+     "url": "https://www.tiktok.com/@donchankawaii", "csv_key": None},
+]
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_PATH = os.path.join(BASE, "data-src", "stats_log.csv")
 OUT_PATH = os.path.join(BASE, "assets", "stats.json")
@@ -61,7 +79,40 @@ def main():
     old = aggregate(prev) if prev else {}
 
     channels = []
+    seen_keys = set()
+    for acct in KNOWN_ACCOUNTS:
+        key = acct["csv_key"]
+        if key and key in cur:
+            seen_keys.add(key)
+            a = cur[key]
+            o = old.get(key, {})
+            channels.append({
+                "name": acct["name"],
+                "platform": acct["platform"],
+                "views": a["views"],
+                "likes": a["likes"],
+                "videos": a["videos"],
+                "subscribers": a["subscribers"],
+                "delta_views": a["views"] - o.get("views", a["views"]),
+                "top_video": a["top"],
+                "url": acct["url"] or CHANNEL_URLS.get(key) or (a["top"] or {}).get("url"),
+            })
+        else:
+            channels.append({
+                "name": acct["name"],
+                "platform": acct["platform"],
+                "views": None,
+                "likes": None,
+                "videos": None,
+                "subscribers": None,
+                "delta_views": None,
+                "top_video": None,
+                "url": acct["url"],
+            })
+    # CSVにあって既知リストに無いチャンネルも落とさず末尾に出す
     for (name, platform), a in sorted(cur.items(), key=lambda kv: -kv[1]["views"]):
+        if (name, platform) in seen_keys:
+            continue
         o = old.get((name, platform), {})
         channels.append({
             "name": name,
@@ -84,13 +135,14 @@ def main():
         agg = aggregate(by_day[day])
         series.append({"date": day, "views": sum(a["views"] for a in agg.values())})
 
+    measured = [c for c in channels if c["views"] is not None]
     totals = {
-        "views": sum(c["views"] for c in channels),
-        "likes": sum(c["likes"] for c in channels),
-        "videos": sum(c["videos"] for c in channels),
+        "views": sum(c["views"] for c in measured),
+        "likes": sum(c["likes"] for c in measured),
+        "videos": sum(c["videos"] for c in measured),
         "subscribers": (sum(c["subscribers"] for c in channels if c["subscribers"] is not None)
                         if any(c["subscribers"] is not None for c in channels) else None),
-        "delta_views": sum(c["delta_views"] for c in channels),
+        "delta_views": sum(c["delta_views"] for c in measured),
     }
 
     data = {
