@@ -20,7 +20,7 @@ CHANNEL_URLS = {
 # 一致しないものは views=None (未集計) として行だけ出す。
 KNOWN_ACCOUNTS = [
     {"name": "ホラー系", "platform": "youtube",
-     "url": "https://youtube.com/shorts/k1tni19g-Ro", "csv_key": None},
+     "url": "https://www.youtube.com/@testtest-s5c", "csv_key": None},
     {"name": "雑学系 @clawdpractice", "platform": "youtube",
      "url": "https://www.youtube.com/@clawdpractice", "csv_key": None},
     {"name": "SNSをハックする天使ちゃん", "platform": "youtube",
