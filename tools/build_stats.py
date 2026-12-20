@@ -28,7 +28,8 @@ KNOWN_ACCOUNTS = [
     {"name": "SNSショート @sns48892", "platform": "tiktok",
      "url": "https://www.tiktok.com/@sns48892", "csv_key": ("SNSショート", "tiktok")},
     {"name": "誰ソ彼のルーチン", "platform": "youtube",
-     "url": "https://youtube.com/channel/UCM2NA_R9CtYDE6rzHdtVBmw", "csv_key": None},
+     "url": "https://youtube.com/channel/UCM2NA_R9CtYDE6rzHdtVBmw",
+     "csv_key": ("誰ソ彼のルーチン", "youtube")},
     {"name": "ペット系 @donchankawaii", "platform": "tiktok",
      "url": "https://www.tiktok.com/@donchankawaii", "csv_key": None},
 ]
@@ -52,12 +53,15 @@ def main():
         raise SystemExit("stats_log.csv is empty")
 
     stamps = sorted(set(r["measured_at"] for r in rows))
-    latest = stamps[-1]
+    # 同じ日に複数スナップショットがある (例: 09:00にSNS動画、09:01に
+    # 登録者数と誰ソ彼のルーチンの動画) ため、日付単位で集計する。
+    days = sorted(set(s[:10] for s in stamps))
+    latest = days[-1]
     latest_dt = datetime.fromisoformat(latest)
 
-    # 1週間前付近のスナップショット (無ければ最古) を比較対象にする
+    # 1週間前付近の日 (無ければ最古) を比較対象にする
     target = latest_dt - timedelta(days=7)
-    prev = min(stamps[:-1], key=lambda s: abs(datetime.fromisoformat(s) - target)) if len(stamps) > 1 else None
+    prev = min(days[:-1], key=lambda s: abs(datetime.fromisoformat(s) - target)) if len(days) > 1 else None
 
     def aggregate(stamp):
         agg = {}
@@ -67,17 +71,37 @@ def main():
             key = (r["channel"], r["platform"])
             a = agg.setdefault(key, {"views": 0, "likes": 0, "videos": 0,
                                      "subscribers": None, "top": None})
+            if r.get("subscribers"):
+                a["subscribers"] = num(r["subscribers"])
+            # (チャンネル) 行は登録者数だけの行で、動画としては数えない
+            if r.get("video") == "(チャンネル)":
+                continue
             a["views"] += num(r["views"])
             a["likes"] += num(r["likes"])
             a["videos"] += 1
-            if r.get("subscribers"):
-                a["subscribers"] = num(r["subscribers"])
             if a["top"] is None or num(r["views"]) > a["top"]["views"]:
                 a["top"] = {"views": num(r["views"]), "url": r["url"]}
         return agg
 
-    cur = aggregate(latest)
-    old = aggregate(prev) if prev else {}
+    def aggregate_day(day):
+        # その日のスナップショットをチャンネルごとに統合する。
+        # 同じチャンネルの全動画スナップショットが同日に複数ある場合は
+        # 動画本数が最も多いもの (同数なら最新) を採用し、二重計上を避ける。
+        merged = {}
+        for stamp in [s for s in stamps if s[:10] == day]:
+            for key, a in aggregate(stamp).items():
+                cur_a = merged.get(key)
+                if cur_a is None or a["videos"] >= cur_a["videos"]:
+                    subs = a["subscribers"]
+                    if subs is None and cur_a is not None:
+                        subs = cur_a["subscribers"]
+                    merged[key] = dict(a, subscribers=subs)
+                elif a["subscribers"] is not None:
+                    cur_a["subscribers"] = a["subscribers"]
+        return merged
+
+    cur = aggregate_day(latest)
+    old = aggregate_day(prev) if prev else {}
 
     public_accounts = {}
     public_fetched_at = None
@@ -91,7 +115,7 @@ def main():
     seen_keys = set()
     for acct in KNOWN_ACCOUNTS:
         key = acct["csv_key"]
-        if key and key in cur:
+        if key and key in cur and cur[key]["videos"] > 0:
             seen_keys.add(key)
             a = cur[key]
             o = old.get(key, {})
@@ -123,7 +147,8 @@ def main():
             })
     # CSVにあって既知リストに無いチャンネルも落とさず末尾に出す
     for (name, platform), a in sorted(cur.items(), key=lambda kv: -kv[1]["views"]):
-        if (name, platform) in seen_keys:
+        if (name, platform) in seen_keys or a["videos"] == 0:
+            # 登録者数だけの (チャンネル) 行しか無いものはカードにしない
             continue
         o = old.get((name, platform), {})
         channels.append({
@@ -138,13 +163,10 @@ def main():
             "url": CHANNEL_URLS.get((name, platform)) or (a["top"] or {}).get("url"),
         })
 
-    # 日ごとの総再生数 (その日の最後のスナップショット)
-    by_day = {}
-    for s in stamps:
-        by_day[s[:10]] = s
+    # 日ごとの総再生数 (CSV集計分。その日のスナップショットを統合)
     series = []
-    for day in sorted(by_day):
-        agg = aggregate(by_day[day])
+    for day in days:
+        agg = aggregate_day(day)
         series.append({"date": day, "views": sum(a["views"] for a in agg.values())})
 
     measured = [c for c in channels if c["views"] is not None]
