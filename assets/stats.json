@@ -6,7 +6,7 @@
     "likes": 18017,
     "videos": 299,
     "subscribers": 112,
-    "delta_views": 107
+    "delta_views": 17345
   },
   "channels": [
     {
@@ -17,7 +17,8 @@
       "videos": 26,
       "subscribers": 43,
       "followers": null,
-      "delta_views": null,
+      "delta_views": 1,
+      "delta_followers": null,
       "top_video": null,
       "url": "https://www.youtube.com/@testtest-s5c",
       "source": "public"
@@ -30,7 +31,8 @@
       "videos": 91,
       "subscribers": 66,
       "followers": null,
-      "delta_views": null,
+      "delta_views": 11796,
+      "delta_followers": null,
       "top_video": null,
       "url": "https://www.youtube.com/@clawdpractice",
       "source": "public"
@@ -56,7 +58,7 @@
       "likes": 11,
       "videos": 7,
       "subscribers": 2,
-      "delta_views": 0,
+      "delta_views": 5441,
       "top_video": {
         "views": 1448,
         "url": "https://youtube.com/shorts/q-X3iQLbd14"
@@ -72,6 +74,7 @@
       "subscribers": null,
       "followers": 1119,
       "delta_views": null,
+      "delta_followers": 3,
       "top_video": null,
       "url": "https://www.tiktok.com/@donchankawaii",
       "source": "public"

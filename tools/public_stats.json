@@ -2,9 +2,68 @@
   "_note": "stats_log.csvに無いアカウントの公開ページ数値。週次更新で拾い直す。viewsがnullのものは再生数非公開。",
   "fetched_at": "2026-12-20",
   "accounts": {
-    "ホラー系": {"views": 19001, "videos": 26, "subscribers": 43, "likes": null, "followers": null},
-    "雑学系 @clawdpractice": {"views": 100417, "videos": 91, "subscribers": 66, "likes": null, "followers": null},
-    "誰ソ彼のルーチン": {"views": 8244, "videos": 9, "subscribers": 2, "likes": null, "followers": null},
-    "ペット系 @donchankawaii": {"views": null, "videos": 159, "subscribers": null, "likes": 18000, "followers": 1119}
-  }
+    "ホラー系": {
+      "views": 19001,
+      "videos": 26,
+      "subscribers": 43,
+      "likes": null,
+      "followers": null
+    },
+    "雑学系 @clawdpractice": {
+      "views": 100417,
+      "videos": 91,
+      "subscribers": 66,
+      "likes": null,
+      "followers": null
+    },
+    "誰ソ彼のルーチン": {
+      "views": 8244,
+      "videos": 9,
+      "subscribers": 2,
+      "likes": null,
+      "followers": null
+    },
+    "ペット系 @donchankawaii": {
+      "views": null,
+      "videos": 159,
+      "subscribers": null,
+      "likes": 18000,
+      "followers": 1119
+    }
+  },
+  "history": [
+    {
+      "fetched_at": "2026-12-14",
+      "accounts": {
+        "ホラー系": {
+          "views": 19000,
+          "videos": 26,
+          "subscribers": 43,
+          "likes": null,
+          "followers": null
+        },
+        "雑学系 @clawdpractice": {
+          "views": 88621,
+          "videos": 78,
+          "subscribers": 57,
+          "likes": null,
+          "followers": null
+        },
+        "誰ソ彼のルーチン": {
+          "views": 3097,
+          "videos": 3,
+          "subscribers": 2,
+          "likes": null,
+          "followers": null
+        },
+        "ペット系 @donchankawaii": {
+          "views": null,
+          "videos": 156,
+          "subscribers": null,
+          "likes": 17800,
+          "followers": 1116
+        }
+      }
+    }
+  ]
 }

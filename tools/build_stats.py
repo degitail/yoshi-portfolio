@@ -100,14 +100,32 @@ def main():
 
     cur = aggregate_day(latest)
     old = aggregate_day(prev) if prev else {}
+    _day_cache = {}
+    def prev_views(key, cur_views):
+        if key in old and old[key]["videos"] > 0:
+            return cur_views - old[key]["views"]
+        for day in days[:-1]:
+            if day not in _day_cache:
+                _day_cache[day] = aggregate_day(day)
+            a = _day_cache[day].get(key)
+            if a and a["videos"] > 0:
+                return cur_views - a["views"]
+        return None
 
     public_accounts = {}
+    public_prev_accounts = {}
     public_fetched_at = None
     if os.path.exists(PUBLIC_PATH):
         with open(PUBLIC_PATH, encoding="utf-8") as f:
             pub_data = json.load(f)
         public_accounts = pub_data.get("accounts", {})
         public_fetched_at = pub_data.get("fetched_at")
+        # 週間差分用: fetched_at の7日前にもっとも近い履歴を選ぶ
+        hist = pub_data.get("history", [])
+        if hist and public_fetched_at:
+            target = datetime.fromisoformat(public_fetched_at) - timedelta(days=7)
+            best = min(hist, key=lambda h: abs(datetime.fromisoformat(h["fetched_at"]) - target))
+            public_prev_accounts = best.get("accounts", {})
 
     channels = []
     seen_keys = set()
@@ -124,12 +142,15 @@ def main():
                 "likes": a["likes"],
                 "videos": a["videos"],
                 "subscribers": a["subscribers"],
-                "delta_views": a["views"] - o.get("views", a["views"]),
+                "delta_views": prev_views(key, a["views"]),
                 "top_video": a["top"],
                 "url": acct["url"] or CHANNEL_URLS.get(key) or (a["top"] or {}).get("url"),
             })
         else:
             pub = public_accounts.get(acct["name"], {})
+            prev_pub = public_prev_accounts.get(acct["name"], {})
+            def _delta(cur_v, prev_v):
+                return cur_v - prev_v if cur_v is not None and prev_v is not None else None
             channels.append({
                 "name": acct["name"],
                 "platform": acct["platform"],
@@ -138,7 +159,8 @@ def main():
                 "videos": pub.get("videos"),
                 "subscribers": pub.get("subscribers"),
                 "followers": pub.get("followers"),
-                "delta_views": None,
+                "delta_views": _delta(pub.get("views"), prev_pub.get("views")),
+                "delta_followers": _delta(pub.get("followers"), prev_pub.get("followers")),
                 "top_video": None,
                 "url": acct["url"],
                 "source": "public" if pub else None,
@@ -158,7 +180,7 @@ def main():
             "likes": a["likes"],
             "videos": a["videos"],
             "subscribers": a["subscribers"],
-            "delta_views": a["views"] - o.get("views", a["views"]),
+            "delta_views": prev_views(key, a["views"]),
             "top_video": a["top"],
             "url": CHANNEL_URLS.get((name, platform)) or (a["top"] or {}).get("url"),
         })

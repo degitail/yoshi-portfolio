@@ -208,13 +208,14 @@
       var href = c.url || (c.top_video && c.top_video.url);
       var head = '<div class="stats-row-head"><span class="stats-ch-name">' + c.name + ' <span class="stats-ext">&#8599;</span></span>';
       if (c.views === null) {
-        var alt = c.followers ? 'フォロワー ' + fmt(c.followers) + (c.videos ? ' ・ ' + c.videos + '本' : '') : '未集計';
+        var fdelta = (c.delta_followers !== null && c.delta_followers !== undefined) ? ' <span class="stats-delta">先週比 ' + (c.delta_followers >= 0 ? '+' : '') + fmt(c.delta_followers) + '</span>' : '';
+        var alt = c.followers ? 'フォロワー ' + fmt(c.followers) + fdelta + (c.videos ? ' ・ ' + c.videos + '本' : '') : '未集計';
         row.innerHTML =
           '<a class="stats-row-link" href="' + href + '" target="_blank" rel="noopener">' + head +
           '<span class="stats-ch-meta">' + (c.platform === 'youtube' ? 'YouTube' : 'TikTok') + '</span></div>' +
           '<div class="stats-row-num' + (c.followers ? '' : ' stats-unmeasured') + '">' + alt + '</div></a>';
       } else {
-        var delta = c.delta_views > 0 ? '<span class="stats-delta">+' + fmt(c.delta_views) + ' /週</span>' : '';
+        var delta = (c.delta_views !== null && c.delta_views !== undefined) ? '<span class="stats-delta">先週比 ' + (c.delta_views >= 0 ? '+' : '') + fmt(c.delta_views) + '</span>' : '';
         var subs = c.subscribers !== null ? ' ・ 登録者 ' + fmt(c.subscribers) : '';
         row.innerHTML =
           '<a class="stats-row-link" href="' + href + '" target="_blank" rel="noopener">' + head +
