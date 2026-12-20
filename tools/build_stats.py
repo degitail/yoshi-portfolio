@@ -25,8 +25,6 @@ KNOWN_ACCOUNTS = [
      "url": "https://www.youtube.com/@clawdpractice", "csv_key": None},
     {"name": "SNSをハックする天使ちゃん", "platform": "youtube",
      "url": None, "csv_key": ("SNSをハックする天使ちゃん", "youtube")},
-    {"name": "SNSショート @sns48892", "platform": "tiktok",
-     "url": "https://www.tiktok.com/@sns48892", "csv_key": ("SNSショート", "tiktok")},
     {"name": "誰ソ彼のルーチン", "platform": "youtube",
      "url": "https://youtube.com/channel/UCM2NA_R9CtYDE6rzHdtVBmw",
      "csv_key": ("誰ソ彼のルーチン", "youtube")},
@@ -145,9 +143,11 @@ def main():
                 "url": acct["url"],
                 "source": "public" if pub else None,
             })
+    # 集計から外すチャンネル (2026-12-20 ユーザー指示でSNSショートを除外)
+    EXCLUDE_KEYS = {("SNSショート", "tiktok"), ("SNSショート", "youtube")}
     # CSVにあって既知リストに無いチャンネルも落とさず末尾に出す
     for (name, platform), a in sorted(cur.items(), key=lambda kv: -kv[1]["views"]):
-        if (name, platform) in seen_keys or a["videos"] == 0:
+        if (name, platform) in seen_keys or (name, platform) in EXCLUDE_KEYS or a["videos"] == 0:
             # 登録者数だけの (チャンネル) 行しか無いものはカードにしない
             continue
         o = old.get((name, platform), {})
