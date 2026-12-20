@@ -2,11 +2,11 @@
   "updated_at": "2026-12-19",
   "prev_at": "2026-12-12",
   "totals": {
-    "views": 131905,
-    "likes": 18165,
-    "videos": 312,
+    "views": 129303,
+    "likes": 18017,
+    "videos": 299,
     "subscribers": 112,
-    "delta_views": 201
+    "delta_views": 107
   },
   "channels": [
     {
@@ -48,20 +48,6 @@
         "url": "https://youtube.com/shorts/8v66qPyZUT8"
       },
       "url": "https://youtube.com/shorts/8v66qPyZUT8"
-    },
-    {
-      "name": "SNSショート @sns48892",
-      "platform": "tiktok",
-      "views": 2602,
-      "likes": 148,
-      "videos": 13,
-      "subscribers": null,
-      "delta_views": 94,
-      "top_video": {
-        "views": 338,
-        "url": "https://www.tiktok.com/@sns48892/video/7716021781861043508"
-      },
-      "url": "https://www.tiktok.com/@sns48892"
     },
     {
       "name": "誰ソ彼のルーチン",
